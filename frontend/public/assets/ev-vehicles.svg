@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#142642"/>
+      <stop offset="100%" stop-color="#090e19"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="60%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="280" fill="url(#bg)"/>
+  <ellipse cx="240" cy="214" rx="190" ry="16" fill="#04070e" opacity="0.8"/>
+  <!-- Sleek EV Sedan/SUV Profile -->
+  <path d="M58 176 Q64 134 114 128 L178 88 Q236 74 308 88 L378 128 Q420 134 426 168 L420 184 L62 184 Z"
+        fill="url(#body)" stroke="#7dd3fc" stroke-width="2"/>
+  <!-- Glass Canopy -->
+  <path d="M148 124 L190 95 Q240 85 298 96 L348 124 Z" fill="#0b111e" stroke="#38bdf8" stroke-width="1.2"/>
+  <!-- X-Ray Drivetrain Overlay (Battery + Dual Motors) -->
+  <rect x="164" y="164" width="152" height="14" rx="4" fill="#34d399" opacity="0.85" stroke="#a7f3d0"/>
+  <rect x="116" y="156" width="28" height="22" rx="4" fill="#f59e0b" opacity="0.9"/>
+  <rect x="336" y="156" width="28" height="22" rx="4" fill="#f59e0b" opacity="0.9"/>
+  <!-- Wheels -->
+  <g>
+    <circle cx="130" cy="186" r="30" fill="#0b111e" stroke="#94a3b8" stroke-width="5"/>
+    <circle cx="130" cy="186" r="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="350" cy="186" r="30" fill="#0b111e" stroke="#94a3b8" stroke-width="5"/>
+    <circle cx="350" cy="186" r="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  </g>
+  <text x="18" y="24" fill="#7dd3fc" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">VOLTDRIVE EV FLEET (SEDAN S1 / SUV X7 / CARGO C2)</text>
+  <text x="18" y="264" fill="#8ea0bf" font-family="Segoe UI, sans-serif" font-size="11">Dual-Motor AWD X-Ray  •  Underfloor Structural Pack  •  250 kW Fast Charge</text>
+</svg>

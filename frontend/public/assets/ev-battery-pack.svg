@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#10292b"/>
+      <stop offset="100%" stop-color="#090e19"/>
+    </radialGradient>
+    <linearGradient id="pack" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="cell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="280" fill="url(#bg)"/>
+  <!-- Outer Structural Tray -->
+  <rect x="44" y="54" width="392" height="176" rx="14" fill="url(#pack)" stroke="#34d399" stroke-width="2"/>
+  <!-- Glycol Cooling Perimeter Loop -->
+  <rect x="56" y="66" width="368" height="152" rx="8" fill="#0b111e" stroke="#38bdf8" stroke-width="2" stroke-dasharray="8 4"/>
+  <!-- 4 Battery Module Banks -->
+  <g>
+    <rect x="70" y="80" width="76" height="124" rx="5" fill="#132238" stroke="#475569"/>
+    <rect x="156" y="80" width="76" height="124" rx="5" fill="#132238" stroke="#475569"/>
+    <rect x="242" y="80" width="76" height="124" rx="5" fill="#132238" stroke="#475569"/>
+    <rect x="328" y="80" width="84" height="124" rx="5" fill="#132238" stroke="#38bdf8"/>
+  </g>
+  <!-- Prismatic Cells inside first 3 banks -->
+  <g fill="url(#cell)" opacity="0.88">
+    <rect x="78" y="92" width="12" height="100" rx="2"/><rect x="94" y="92" width="12" height="100" rx="2"/>
+    <rect x="110" y="92" width="12" height="100" rx="2"/><rect x="126" y="92" width="12" height="100" rx="2"/>
+    <rect x="164" y="92" width="12" height="100" rx="2"/><rect x="180" y="92" width="12" height="100" rx="2"/>
+    <rect x="196" y="92" width="12" height="100" rx="2"/><rect x="212" y="92" width="12" height="100" rx="2"/>
+    <rect x="250" y="92" width="12" height="100" rx="2"/><rect x="266" y="92" width="12" height="100" rx="2"/>
+    <rect x="282" y="92" width="12" height="100" rx="2"/><rect x="298" y="92" width="12" height="100" rx="2"/>
+  </g>
+  <!-- Copper Busbars -->
+  <rect x="74" y="84" width="240" height="6" rx="2" fill="#f59e0b"/>
+  <rect x="74" y="194" width="240" height="6" rx="2" fill="#f59e0b"/>
+  <!-- BMS Master & HV Junction Box (Bank 4) -->
+  <rect x="340" y="94" width="60" height="44" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <circle cx="356" cy="116" r="5" fill="#34d399"/><circle cx="374" cy="116" r="5" fill="#f59e0b"/>
+  <rect x="342" y="152" width="26" height="36" rx="3" fill="#f97316" stroke="#fdba74"/>
+  <rect x="374" y="152" width="26" height="36" rx="3" fill="#f97316" stroke="#fdba74"/>
+  <text x="18" y="24" fill="#34d399" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">STRUCTURAL EV BATTERY PACK (62-105 kWh LFP / NMC)</text>
+  <text x="18" y="264" fill="#8ea0bf" font-family="Segoe UI, sans-serif" font-size="11">Cell-to-Pack Array  •  Copper HV Busbars  •  Glycol Cooling Plate  •  Master BMS</text>
+</svg>

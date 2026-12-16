@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createJsonServer, readJsonBody, requestJson, sendJson } from '../../shared/http-utils.js';
 import { buildInitialState, GENERATED_DIR } from '../../data/seed.js';
+import { FLOW_STAGES, generateProductCatalog, getProductJourney } from '../../data/catalog-generator.js';
 import { generateFullDemandForecast } from './engines/forecasting.js';
 import { analyzeInventoryAndProcurement, evaluateSuppliers } from './engines/shortage-optimizer.js';
 import { SupplyChainRagEngine } from './engines/rag.js';
@@ -46,6 +47,7 @@ function resetStore() {
 }
 
 let store = loadStore();
+let productCatalog = generateProductCatalog(3200);
 
 function addEvent(source, severity, message) {
   store.eventLogs.unshift({
@@ -399,7 +401,82 @@ export function createBackendApp() {
         requestJson(`${LOGISTICS_URL}/api/logistics/reset`, { method: 'POST', body: '{}' })
       ]);
       store = resetStore();
+      productCatalog = generateProductCatalog(3200);
       return sendJson(res, 200, { ok: true, status: 'all_services_reset' });
+    }
+
+    if (req.method === 'GET' && pathname === '/api/products') {
+      const q = (searchParams.get('q') || '').trim().toLowerCase();
+      const category = searchParams.get('category') || '';
+      const stage = searchParams.get('stage') || '';
+      const page = Math.max(1, Number(searchParams.get('page')) || 1);
+      const limit = Math.max(12, Math.min(100, Number(searchParams.get('limit')) || 36));
+
+      const filtered = productCatalog.filter((p) => {
+        if (category && p.category !== category) return false;
+        if (stage && p.stageKey !== stage) return false;
+        if (q) {
+          const hay = `${p.id} ${p.sku} ${p.name} ${p.currentLocation} ${p.supplierName}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const stageCounts = {};
+      for (const st of FLOW_STAGES) stageCounts[st.key] = 0;
+      for (const p of productCatalog) stageCounts[p.stageKey] = (stageCounts[p.stageKey] || 0) + 1;
+
+      const categories = [...new Set(productCatalog.map((p) => p.category))];
+      const totalPages = Math.max(1, Math.ceil(filtered.length / limit));
+      const safePage = Math.min(page, totalPages);
+      const start = (safePage - 1) * limit;
+      const items = filtered.slice(start, start + limit);
+
+      return sendJson(res, 200, {
+        totalCount: productCatalog.length,
+        filteredCount: filtered.length,
+        page: safePage,
+        limit,
+        totalPages,
+        categories,
+        stages: FLOW_STAGES,
+        stageCounts,
+        items
+      });
+    }
+
+    if (req.method === 'GET' && pathname.match(/^\/api\/products\/[^/]+$/)) {
+      const id = pathname.split('/').pop();
+      const product = productCatalog.find((p) => p.id === id || p.sku === id);
+      if (!product) return sendJson(res, 404, { error: `Product ${id} not found` });
+      return sendJson(res, 200, {
+        product,
+        journey: getProductJourney(product)
+      });
+    }
+
+    if (req.method === 'POST' && pathname.match(/^\/api\/products\/[^/]+\/advance$/)) {
+      const id = pathname.split('/')[3];
+      const product = productCatalog.find((p) => p.id === id || p.sku === id);
+      if (!product) return sendJson(res, 404, { error: `Product ${id} not found` });
+      if (product.stageIndex < FLOW_STAGES.length - 1) {
+        product.stageIndex += 1;
+        const st = FLOW_STAGES[product.stageIndex];
+        product.stageKey = st.key;
+        product.stageLabel = st.label;
+        const journey = getProductJourney(product);
+        product.currentLocation = journey[product.stageIndex].location;
+        product.nextLocation = journey[Math.min(journey.length - 1, product.stageIndex + 1)].location;
+        product.progressPct = Math.round(((product.stageIndex + 1) / FLOW_STAGES.length) * 100);
+        addEvent(
+          'PRODUCT_FLOW',
+          'INFO',
+          `${product.sku} advanced to ${product.stageLabel} at ${product.currentLocation}.`
+        );
+        saveStore(store);
+        return sendJson(res, 200, { product, journey });
+      }
+      return sendJson(res, 200, { product, journey: getProductJourney(product) });
     }
 
     if (req.method === 'POST' && pathname === '/api/orders') {

@@ -5,6 +5,7 @@ WORKDIR /app
 COPY package.json server.js ./
 COPY shared ./shared
 COPY data/seed.js ./data/seed.js
+COPY data/catalog-generator.js ./data/catalog-generator.js
 COPY data/knowledge_base ./data/knowledge_base
 COPY services ./services
 COPY frontend ./frontend

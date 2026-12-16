@@ -6,10 +6,14 @@ let forecastHorizon = 14;
 let dashboardData = null;
 let lastRagResponse = null;
 let autoTickTimer = null;
+let productQuery = { q: '', category: '', stage: '', page: 1 };
+let productCatalogPage = null;
+let selectedProductDetail = null;
 
 const TAB_TITLES = {
   overview: 'Executive Control Tower',
-  manufacturing: 'Giga Plant Manufacturing Lines',
+  products: '3,200+ EV Products, Engine Images & Stage-to-Stage Flow',
+  manufacturing: 'Giga Plant Manufacturing Lines & EV Machines',
   orders: 'Customer Orders & Demand ML',
   inventory: 'Warehouse Inventory & Stock Shortage AI',
   procurement: 'Supplier Performance & Purchase Order Drafts',
@@ -141,7 +145,36 @@ function renderOverview(d) {
 }
 
 function renderManufacturing(d) {
+  const machineGallery = [
+    { img: '/assets/ev-motor-engine.svg', title: 'PMAC Traction Motor & Drive Unit', sub: '220-320 kW • Copper Hairpin Stator • Helical Gearbox' },
+    { img: '/assets/ev-battery-pack.svg', title: 'Structural LFP / NMC Battery Pack', sub: '62-105 kWh • Glycol Cooled • Master BMS' },
+    { img: '/assets/ev-power-electronics.svg', title: '800V SiC Inverter & ADAS SoC', sub: 'SiC MOSFET • 254 TOPS Vision Compute' },
+    { img: '/assets/ev-chassis-assembly.svg', title: 'Giga-Press Chassis & Weld Bay', sub: '6061-T6 Skateboard • Robotic Gantry Cell' },
+    { img: '/assets/ev-thermal-wheels.svg', title: 'Octovalve Thermal & Regen Brake', sub: '8-Way Heat Pump • 19" Aero Forged Alloy' },
+    { img: '/assets/ev-vehicles.svg', title: 'Finished EV Fleet (S1 / X7 / C2)', sub: 'Dual-Motor AWD • Ready for VRP Dispatch' }
+  ];
+
   return `
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">EV Machine, Engine &amp; Sub-Assembly Visuals</div>
+        <button class="btn btn-secondary btn-sm" data-goto="products">Explore All 3,200 Products &amp; Flow →</button>
+      </div>
+      <div class="machine-gallery">
+        ${machineGallery
+          .map(
+            (m) => `<div class="machine-tile">
+              <img src="${m.img}" alt="${m.title}" />
+              <div class="machine-tile-cap">
+                <strong>${m.title}</strong>
+                <div style="color:var(--muted);font-size:11px;margin-top:2px">${m.sub}</div>
+              </div>
+            </div>`
+          )
+          .join('')}
+      </div>
+    </div>
+
     <div class="grid-3 card">
       <div class="card-header">
         <div class="card-title">Giga Plant Assembly Lines (Service :4001)</div>
@@ -536,6 +569,133 @@ function renderAgentsAndRag(d) {
   `;
 }
 
+function renderProductsAndFlow() {
+  if (!productCatalogPage) {
+    return `<div class="loading-box">Loading 3,200 EV products &amp; location flow catalog...</div>`;
+  }
+  const cat = productCatalogPage;
+  const sel = selectedProductDetail?.product;
+  const journey = selectedProductDetail?.journey || [];
+
+  return `
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Product Stage &amp; Location Flow Inspector (${cat.totalCount.toLocaleString()} Units Tracked)</div>
+        ${
+          sel
+            ? `<button class="btn btn-accent btn-sm" data-advance-product="${sel.id}" ${sel.stageIndex >= 8 ? 'disabled' : ''}>
+                ${sel.stageIndex >= 8 ? 'Delivered to Dealer' : 'Advance to Next Stage →'}
+              </button>`
+            : ''
+        }
+      </div>
+      ${
+        sel
+          ? `<div style="display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:18px;align-items:center">
+              <div>
+                <img src="${sel.image}" alt="${sel.name}" style="width:100%;border-radius:10px;border:1px solid var(--border);display:block" />
+              </div>
+              <div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px">
+                  <strong style="font-size:18px">${sel.name}</strong>
+                  <span class="badge badge-info">${sel.sku}</span>
+                  <span class="badge badge-ok">${sel.spec}</span>
+                </div>
+                <div style="color:var(--muted);font-size:13px;margin-bottom:10px">
+                  Category: <strong>${sel.category}</strong> | Batch: <strong>${sel.batchCode}</strong> | Unit Value: <strong>$${sel.unitCost.toLocaleString()}</strong>
+                </div>
+                <div style="background:#0b111e;border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:13px">
+                  <div><strong>Current Stage:</strong> <span style="color:var(--primary)">${sel.stageLabel}</span> (${sel.progressPct}% complete)</div>
+                  <div style="margin-top:4px"><strong>Current Location:</strong> ${sel.currentLocation}</div>
+                  <div style="margin-top:4px"><strong>Next Destination:</strong> <span style="color:var(--accent)">${sel.nextLocation}</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="flow-stepper">
+              ${journey
+                .map(
+                  (step) => `<div class="flow-step ${step.state}">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+                      <span style="font-weight:700;color:${step.state === 'CURRENT' ? 'var(--primary)' : step.state === 'COMPLETED' ? 'var(--accent)' : 'var(--muted)'}">${step.label}</span>
+                      ${statusBadge(step.state === 'CURRENT' ? 'IN_TRANSIT' : step.state === 'COMPLETED' ? 'COMPLETED' : 'IDLE')}
+                    </div>
+                    <div class="flow-step-loc">${step.location}</div>
+                    <div class="flow-step-op">${step.operation}</div>
+                  </div>`
+                )
+                .join('')}
+            </div>`
+          : `<div style="color:var(--muted);font-size:13px">Click any product card below to inspect its EV machine/engine image and full 9-stage location-to-location flow.</div>`
+      }
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Stage Distribution Across ${cat.totalCount.toLocaleString()} Products</div>
+        <span class="badge badge-info">Showing ${cat.filteredCount.toLocaleString()} matching</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">
+        <button class="chip ${!productQuery.stage ? 'chip-info' : 'chip-neutral'}" data-stage-filter="">All Stages (${cat.totalCount.toLocaleString()})</button>
+        ${cat.stages
+          .map(
+            (st) => `<button class="chip ${productQuery.stage === st.key ? 'chip-info' : 'chip-neutral'}" data-stage-filter="${st.key}">
+              ${st.label}: ${(cat.stageCounts[st.key] || 0).toLocaleString()}
+            </button>`
+          )
+          .join('')}
+      </div>
+
+      <form id="productFilterForm" class="form-row">
+        <div class="field" style="flex:1;min-width:220px">
+          <label>Search SKU, Product Name, Location, or Supplier</label>
+          <input type="text" name="q" placeholder="e.g. Motor, Battery, SiC, WH-GIGA-01, PRD-0450..." value="${productQuery.q}" />
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <select name="category">
+            <option value="">All Categories (6)</option>
+            ${cat.categories
+              .map((c) => `<option value="${c}" ${productQuery.category === c ? 'selected' : ''}>${c}</option>`)
+              .join('')}
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit">Filter Products</button>
+      </form>
+    </div>
+
+    <div class="product-grid">
+      ${cat.items
+        .map(
+          (p) => `<div class="product-card ${sel && sel.id === p.id ? 'selected' : ''}" data-select-product="${p.id}">
+            <img class="product-thumb" src="${p.image}" alt="${p.name}" loading="lazy" />
+            <div class="product-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                <strong style="color:var(--primary)">${p.sku}</strong>
+                <span class="badge badge-info">${p.progressPct}%</span>
+              </div>
+              <div style="font-weight:600">${p.name}</div>
+              <div style="color:var(--muted);font-size:11.5px">${p.category} • ${p.spec}</div>
+              <div style="font-size:11.5px"><strong>Stage:</strong> ${p.stageLabel}</div>
+              <div style="font-size:11.5px;color:var(--accent)"><strong>At:</strong> ${p.currentLocation}</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:${p.progressPct}%"></div></div>
+            </div>
+          </div>`
+        )
+        .join('')}
+    </div>
+
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div style="font-size:13px;color:var(--muted)">
+        Page <strong>${cat.page}</strong> of <strong>${cat.totalPages}</strong> (${cat.filteredCount.toLocaleString()} products)
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-secondary btn-sm" data-prod-page="${Math.max(1, cat.page - 1)}" ${cat.page <= 1 ? 'disabled' : ''}>← Prev</button>
+        <button class="btn btn-secondary btn-sm" data-prod-page="${Math.min(cat.totalPages, cat.page + 1)}" ${cat.page >= cat.totalPages ? 'disabled' : ''}>Next →</button>
+      </div>
+    </div>
+  `;
+}
+
 function renderActiveView() {
   if (!dashboardData) return;
   document.getElementById('pageTitle').textContent = TAB_TITLES[currentTab] || 'Control Tower';
@@ -543,6 +703,7 @@ function renderActiveView() {
 
   const container = document.getElementById('viewContainer');
   if (currentTab === 'overview') container.innerHTML = renderOverview(dashboardData);
+  else if (currentTab === 'products') container.innerHTML = renderProductsAndFlow();
   else if (currentTab === 'manufacturing') container.innerHTML = renderManufacturing(dashboardData);
   else if (currentTab === 'orders') container.innerHTML = renderOrdersAndForecast(dashboardData);
   else if (currentTab === 'inventory') container.innerHTML = renderInventory(dashboardData);
@@ -553,10 +714,27 @@ function renderActiveView() {
   wireDynamicHandlers();
 }
 
+async function loadProductCatalog() {
+  const params = new URLSearchParams({
+    q: productQuery.q,
+    category: productQuery.category,
+    stage: productQuery.stage,
+    page: String(productQuery.page),
+    limit: '36'
+  });
+  productCatalogPage = await apiGet(`/api/products?${params.toString()}`);
+  if (!selectedProductDetail && productCatalogPage.items.length > 0) {
+    selectedProductDetail = await apiGet(`/api/products/${productCatalogPage.items[0].id}`);
+  }
+}
+
 async function refreshDashboard() {
   try {
     const [data, health] = await Promise.all([apiGet(`/api/dashboard?horizon=${forecastHorizon}`), checkServiceHealth()]);
     dashboardData = data;
+    if (currentTab === 'products') {
+      await loadProductCatalog();
+    }
     const healthEl = document.getElementById('serviceHealth');
     healthEl.innerHTML = `
       <h3>Microservices</h3>
@@ -667,13 +845,63 @@ function wireDynamicHandlers() {
       renderActiveView();
     });
   });
+
+  document.querySelectorAll('[data-select-product]').forEach((card) => {
+    card.addEventListener('click', async () => {
+      selectedProductDetail = await apiGet(`/api/products/${card.dataset.selectProduct}`);
+      renderActiveView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  document.querySelectorAll('[data-advance-product]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      selectedProductDetail = await apiPost(`/api/products/${btn.dataset.advanceProduct}/advance`, {});
+      await loadProductCatalog();
+      showToast(`Advanced ${selectedProductDetail.product.sku} to ${selectedProductDetail.product.stageLabel}`);
+      renderActiveView();
+    });
+  });
+
+  document.querySelectorAll('[data-stage-filter]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      productQuery.stage = btn.dataset.stageFilter;
+      productQuery.page = 1;
+      await loadProductCatalog();
+      renderActiveView();
+    });
+  });
+
+  document.querySelectorAll('[data-prod-page]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      productQuery.page = Number(btn.dataset.prodPage);
+      await loadProductCatalog();
+      renderActiveView();
+    });
+  });
+
+  const prodFilterForm = document.getElementById('productFilterForm');
+  if (prodFilterForm) {
+    prodFilterForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(prodFilterForm);
+      productQuery.q = String(fd.get('q') || '').trim();
+      productQuery.category = String(fd.get('category') || '');
+      productQuery.page = 1;
+      await loadProductCatalog();
+      renderActiveView();
+    });
+  }
 }
 
-function switchTab(tab) {
+async function switchTab(tab) {
   currentTab = tab;
   document.querySelectorAll('.nav-btn').forEach((b) => {
     b.classList.toggle('active', b.dataset.tab === tab);
   });
+  if (tab === 'products' && !productCatalogPage) {
+    await loadProductCatalog();
+  }
   renderActiveView();
 }
 

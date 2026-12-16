@@ -7,7 +7,7 @@ A production-ready, zero-dependency Node.js 24 microservices replica of an EV & 
 
 ## Architecture (Separate Services + Cloud Gateway)
 
-1. **`frontend/` (`:5173`)** — Control Tower UI + `/api/*` reverse proxy (Executive overview, Giga Plant monitor, Demand ML charts with `7d/14d/30d` horizons, Shortage table, editable PO approvals, Interactive Logistics & VRP Map with weather/traffic controls, Multi-Agent trace & RAG Copilot).
+1. **`frontend/` (`:5173`)** — Control Tower UI + `/api/*` reverse proxy (Executive overview, **3,200+ EV Products & 9-Stage Location Flow Explorer** with EV motor/battery/electronics visuals, Giga Plant monitor, Demand ML charts with `7d/14d/30d` horizons, Shortage table, editable PO approvals, Interactive Logistics & VRP Map with weather/traffic controls, Multi-Agent trace & RAG Copilot).
 2. **`services/backend/` (`:4000`)** — SupplyChainX Intelligence Backend & API Gateway (Forecasting ML, Shortage/EOQ Optimizer, Supplier Scorer, RAG Engine, Multi-Agent AI Orchestrator, External Weather & Disruption APIs).
 3. **`services/manufacturing/` (`:4001`)** — Separate EV Giga Plant Service (3 assembly lines for `VD-S1`, `VD-X7`, `VD-C2`, BOM raw material consumption, shortage line-halts, finished vehicle inventory).
 4. **`services/logistics/` (`:4002`)** — Separate Orders & Fleet Service (B2B/D2C/Fleet order intake, inbound/outbound truck telemetry, Capacitated 2-Opt VRP Route Optimizer).

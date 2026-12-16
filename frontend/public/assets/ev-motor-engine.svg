@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#15243d"/>
+      <stop offset="100%" stop-color="#090e19"/>
+    </radialGradient>
+    <linearGradient id="alu" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="50%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="280" fill="url(#bg)"/>
+  <g stroke="#1e2d4a" stroke-width="1" opacity="0.55">
+    <line x1="0" y1="40" x2="480" y2="40"/><line x1="0" y1="140" x2="480" y2="140"/><line x1="0" y1="240" x2="480" y2="240"/>
+    <line x1="120" y1="0" x2="120" y2="280"/><line x1="240" y1="0" x2="240" y2="280"/><line x1="360" y1="0" x2="360" y2="280"/>
+  </g>
+  <!-- Drive Shaft -->
+  <rect x="42" y="128" width="396" height="24" rx="4" fill="url(#shaft)" stroke="#94a3b8"/>
+  <!-- Reduction Gearbox Housing (Left) -->
+  <rect x="86" y="76" width="88" height="128" rx="14" fill="url(#alu)" stroke="#38bdf8" stroke-width="1.8"/>
+  <circle cx="130" cy="112" r="24" fill="#0f172a" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="130" cy="164" r="18" fill="#0f172a" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 3"/>
+  <!-- Main PMAC Motor Cutaway Housing -->
+  <rect x="174" y="54" width="196" height="172" rx="18" fill="url(#alu)" stroke="#64748b" stroke-width="2"/>
+  <!-- Cooling Fins -->
+  <g fill="#334155" stroke="#475569">
+    <rect x="190" y="46" width="164" height="8" rx="3"/>
+    <rect x="190" y="226" width="164" height="8" rx="3"/>
+  </g>
+  <!-- Stator Cutaway Window -->
+  <rect x="192" y="72" width="160" height="136" rx="10" fill="#0b111e" stroke="#38bdf8" stroke-width="1.5"/>
+  <!-- Hairpin Copper Windings Top & Bottom -->
+  <g fill="url(#copper)" stroke="#fbbf24" stroke-width="0.7">
+    <rect x="202" y="79" width="16" height="26" rx="3"/><rect x="223" y="79" width="16" height="26" rx="3"/>
+    <rect x="244" y="79" width="16" height="26" rx="3"/><rect x="265" y="79" width="16" height="26" rx="3"/>
+    <rect x="286" y="79" width="16" height="26" rx="3"/><rect x="307" y="79" width="16" height="26" rx="3"/>
+    <rect x="328" y="79" width="16" height="26" rx="3"/>
+    <rect x="202" y="175" width="16" height="26" rx="3"/><rect x="223" y="175" width="16" height="26" rx="3"/>
+    <rect x="244" y="175" width="16" height="26" rx="3"/><rect x="265" y="175" width="16" height="26" rx="3"/>
+    <rect x="286" y="175" width="16" height="26" rx="3"/><rect x="307" y="175" width="16" height="26" rx="3"/>
+    <rect x="328" y="175" width="16" height="26" rx="3"/>
+  </g>
+  <!-- Laminated Permanent Magnet Rotor Core -->
+  <rect x="204" y="112" width="136" height="56" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+  <g stroke="#38bdf8" stroke-width="1" opacity="0.75">
+    <line x1="220" y1="112" x2="220" y2="168"/><line x1="240" y1="112" x2="240" y2="168"/>
+    <line x1="260" y1="112" x2="260" y2="168"/><line x1="280" y1="112" x2="280" y2="168"/>
+    <line x1="300" y1="112" x2="300" y2="168"/><line x1="320" y1="112" x2="320" y2="168"/>
+  </g>
+  <!-- HV 3-Phase Orange Terminals -->
+  <rect x="358" y="84" width="26" height="16" rx="3" fill="#f97316" stroke="#fdba74"/>
+  <rect x="358" y="108" width="26" height="16" rx="3" fill="#f97316" stroke="#fdba74"/>
+  <rect x="358" y="132" width="26" height="16" rx="3" fill="#f97316" stroke="#fdba74"/>
+  <!-- Labels -->
+  <text x="18" y="24" fill="#38bdf8" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">EV TRACTION MOTOR &amp; DRIVE UNIT (220-320 kW PMAC)</text>
+  <text x="18" y="264" fill="#8ea0bf" font-family="Segoe UI, sans-serif" font-size="11">Hairpin Copper Stator  •  NdFeB Rotor  •  Helical Gearbox  •  3-Phase HV Bus</text>
+</svg>

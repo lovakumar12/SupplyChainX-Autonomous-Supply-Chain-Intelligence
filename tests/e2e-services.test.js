@@ -115,6 +115,27 @@ test('Unified Cloud Gateway (server.js) serves UI and proxies /api/* on single p
 
     const dash = await requestJson('http://127.0.0.1:5180/api/dashboard');
     assert.equal(dash.meta.companyName, 'VoltDrive Motors');
+
+    // Verify 3,200-product catalog, SVG machine image serving, and stage-to-stage advance
+    const catalog = await requestJson('http://127.0.0.1:5180/api/products?page=1&limit=36');
+    assert.equal(catalog.totalCount, 3200);
+    assert.equal(catalog.items.length, 36);
+
+    const prodDetail = await requestJson('http://127.0.0.1:5180/api/products/PRD-0001');
+    assert.equal(prodDetail.journey.length, 9);
+    const beforeStage = prodDetail.product.stageIndex;
+
+    const svgRes = await fetch(`http://127.0.0.1:5180${prodDetail.product.image}`);
+    assert.equal(svgRes.status, 200);
+    assert.ok((svgRes.headers.get('content-type') || '').includes('image/svg+xml'));
+
+    if (beforeStage < 8) {
+      const advanced = await requestJson('http://127.0.0.1:5180/api/products/PRD-0001/advance', {
+        method: 'POST',
+        body: '{}'
+      });
+      assert.equal(advanced.product.stageIndex, beforeStage + 1);
+    }
   } finally {
     await gateway.close();
   }
