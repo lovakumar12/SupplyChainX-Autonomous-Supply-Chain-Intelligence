@@ -1,5 +1,8 @@
 # SupplyChainX — Autonomous Supply Chain Intelligence (VoltDrive Motors EV Replica)
 
+> **Live Deployment:** [SupplyChainX — VoltDrive Motors Control Tower](https://supplychainx-voltdrive.onrender.com/)  
+> *(Note: Hosted on Render free tier — initial load after idle may take ~30–50 seconds to wake up.)*
+
 A production-ready, zero-dependency Node.js 24 microservices replica of an EV & Automotive manufacturer (**VoltDrive Motors**) powered by **SupplyChainX** autonomous intelligence: Demand Forecasting ML, Stock Shortage Prediction, Supplier Scoring, EOQ + Dual-Source Procurement Optimization, 2-Opt VRP Route Optimization, RAG Policy Grounding, and Multi-Agent AI PO Drafting.
 
 ## Architecture (Separate Services + Cloud Gateway)
