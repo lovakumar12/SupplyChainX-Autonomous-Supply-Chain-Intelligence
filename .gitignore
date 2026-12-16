@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node.js & Generated Demo State
+node_modules/
+data/generated/

@@ -1,0 +1,27 @@
+name: SupplyChainX CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Seed dummy data
+        run: node data/seed.js
+      - name: Syntax check
+        run: |
+          node --check server.js
+          node --check frontend/server.js
+          node --check frontend/public/app.js
+          node --check frontend/public/charts.js
+          node --check frontend/public/api.js
+      - name: Run unit and E2E tests
+        run: node --test tests/engines.test.js tests/e2e-services.test.js

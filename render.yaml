@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: supplychainx-voltdrive
+    runtime: node
+    plan: free
+    buildCommand: node data/seed.js
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /tmp/supplychainx-data

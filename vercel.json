@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "outputDirectory": "frontend/public",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://supplychainx-voltdrive.onrender.com/api/$1"
+    },
+    {
+      "source": "/health",
+      "destination": "https://supplychainx-voltdrive.onrender.com/health"
+    }
+  ]
+}

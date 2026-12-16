@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SupplyChainX — VoltDrive Motors Control Tower</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">SCX</div>
+        <div>
+          <h1>SupplyChainX</h1>
+          <p>VoltDrive Motors EV</p>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-btn active" data-tab="overview">Control Tower</button>
+        <button class="nav-btn" data-tab="manufacturing">Manufacturing Plant</button>
+        <button class="nav-btn" data-tab="orders">Orders &amp; Demand ML</button>
+        <button class="nav-btn" data-tab="inventory">Inventory &amp; Shortages</button>
+        <button class="nav-btn" data-tab="procurement">Suppliers &amp; PO Drafts</button>
+        <button class="nav-btn" data-tab="logistics">Logistics &amp; VRP Map</button>
+        <button class="nav-btn" data-tab="agents">Multi-Agent AI &amp; RAG</button>
+      </nav>
+
+      <div class="service-health" id="serviceHealth">
+        <h3>Microservices</h3>
+        <div class="health-row"><span class="dot ok"></span> Backend AI :4000</div>
+        <div class="health-row"><span class="dot ok"></span> Manufacturing :4001</div>
+        <div class="health-row"><span class="dot ok"></span> Logistics :4002</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h2 id="pageTitle">Executive Control Tower</h2>
+          <span class="tick-pill" id="tickBadge">Tick #1</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary" id="btnTick">Advance Sim Tick</button>
+          <button class="btn btn-accent" id="btnAgentScan">Run Multi-Agent AI</button>
+          <button class="btn btn-secondary" id="btnSimOrder">+ Simulate Order</button>
+          <button class="btn btn-ghost" id="btnReset">Reset Demo</button>
+        </div>
+      </header>
+
+      <section class="scenario-bar">
+        <span class="scenario-label">Disruption Simulator (External APIs):</span>
+        <button class="chip chip-danger" data-scenario="CHIP_CRUNCH">Simulate Chip Crunch</button>
+        <button class="chip chip-warn" data-scenario="PORT_STORM">Simulate Port Storm</button>
+        <button class="chip chip-info" data-scenario="DEMAND_SURGE">Simulate Demand Surge (+45%)</button>
+        <button class="chip chip-neutral" data-scenario="RESET_NORMAL">Restore Normal Signals</button>
+        <label class="auto-toggle">
+          <input type="checkbox" id="autoTickToggle" />
+          Auto-Tick (4s)
+        </label>
+      </section>
+
+      <div id="toastBanner" class="toast hidden"></div>
+      <div id="viewContainer" class="view-container">
+        <div class="loading-box">Connecting to VoltDrive SupplyChainX services...</div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
